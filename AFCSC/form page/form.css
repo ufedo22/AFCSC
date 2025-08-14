@@ -1,0 +1,215 @@
+:root {
+  /*========== Colors ==========*/
+  /* Color mode HSL & RGB */
+  --first-color: hsl(209, 100%, 19%);
+  --white-color: #fff;
+  --black-color: #000;
+
+  /*========== Font and typography ==========*/
+  /*.5rem = 8px | 1rem = 16px ...*/
+  --body-font: "Poppins", sans-serif;
+  --normal-font-size: 0.938rem;
+  --tiny-font-size: 0.563rem;
+}
+
+/* Responsive typography */
+@media screen and (min-width: 968px) {
+  :root {
+    --normal-font-size: 1rem;
+  }
+}
+
+/*=============== BASE ===============*/
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+.link {
+  color: blue;
+  text-decoration: underline;
+}
+body {
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
+  background-color: var(--white-color);
+  color: var(--black-color);
+}
+/*=============== MODERN INPUT ===============*/
+.login-box,
+.reg-box {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  margin: 0 1.5rem;
+  animation-duration: 4s;
+  animation-name: animate-login;
+}
+@keyframes animate-login{
+  0%{
+    transform: scale(1,1);
+  }
+  50%{
+    transform: scale(1.1,1.1);
+  }
+  100%{
+    transform: scale(1,1);
+  }
+}
+
+.form__content {
+  display: grid;
+  row-gap: 1.5rem;
+}
+
+.form-input,
+.form__submit {
+  border: 0;
+  outline: none;
+  font-size: var(--normal-font-size);
+  font-family: var(--body-font);
+}
+
+.input-box {
+  width: 312px;
+  height: 59px;
+  position: relative;
+}
+
+.form__shadow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--black-color);
+}
+
+.form-input {
+  position: absolute;
+  border: 2.5px solid var(--black-color);
+  background-color: var(--white-color);
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  padding: 18px;
+  transition: transform 0.3s;
+}
+
+.form-input::placeholder {
+  transition: opacity 0.5s;
+}
+
+.signin__btn {
+  justify-self: flex-end;
+  background-color: var(--black-color);
+}
+
+.form__submit {
+  padding: 0.875rem 1.5rem;
+  color: var(--black-color);
+  background-color: var(--first-color);
+  cursor: pointer;
+  transition: transform 0.3s;
+  color: var(--white-color);
+}
+.check-box label {
+  cursor: pointer;
+}
+
+.form__submit:hover {
+  transform: translate(-6px, -6px);
+}
+
+/* Opaque placeholder */
+.form-nput:focus::placeholder {
+  opacity: 0;
+  transition: 0.3s;
+}
+
+/* Move input and sticky input up */
+.form-input:focus,
+.form-input:not(:placeholder-shown).form__input:not(:focus) {
+  transform: translate(-8px, -8px);
+  padding: 28px 18px 18px;
+  animation: input-animation 0.5s;
+}
+
+/* Move label and sticky label up */
+.form-input:focus + .form__label,
+.form-input:not(:placeholder-shown).form__input:not(:focus) + .form__label {
+  opacity: 1;
+  top: 2px;
+  left: 12px;
+  transition: 0.3s;
+}
+
+/* Input bounce animation */
+@keyframes input-animation {
+  0% {
+    transform: translate(0);
+  }
+  40% {
+    transform: translate(-9px, -9px);
+  }
+  60% {
+    transform: translate(-7px, -7px);
+  }
+}
+
+/*=============== BREAKPOINTS ===============*/
+/* For small devices */
+
+.form__content,
+.input-box {
+  width: 100%;
+}
+
+.check-box {
+  display: flex;
+  gap: 0.3rem;
+}
+
+/* For large devices */
+@media (min-width: 47rem) {
+  .form__content {
+    zoom: 1.1;
+  }
+
+  .form-image img {
+    display: block;
+    opacity: 1;
+  }
+  .form-container {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-around; /* stylelint-disable rule */
+    /* stylelint-enable rule */
+  }
+  .reg-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  .reg-crt{
+    display: flex;
+    flex-direction: flex-end;
+  }
+}
+
+.form-image img {
+  display: none;
+  /* opacity: 0; */
+}
+@media(min-width:47rem){
+  .form-image img{
+    display: block;
+    width: 625px;
+    height: 655px;
+    border-radius: 30px;
+  }
+}
+.hidden{
+  display: block;
+}
+.none{
+  display: none;
+}
